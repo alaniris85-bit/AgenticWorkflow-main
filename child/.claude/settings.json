@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment": "child/.claude/settings.json — child-cycle hook + permission registration. Built by parent AgenticWorkflow Step 11; extended by Smart Router cycle 2026-05-08 (MB-2 parent-root read deny + Read|Glob|Grep matchers added). Inherits parent hook patterns; q1_dispatcher.py consolidates Q-1-β SOT serialization + P1-Patch-α external egress sanitization + MB-2 parent-root read deny. Total child new hooks = 1 (G-5 ≤ 3 conformance with 2 parent-inherited).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/q1_dispatcher.py",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "WebFetch|WebSearch|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/q1_dispatcher.py",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "_comment": "MB-2 + MB-3 — Smart Router structural separation. Read/Glob/Grep targeting parent-root paths (parent_genome.source_path) or child/.claude/build-only/ are denied at PreToolUse, before any tool effect. Path-based deny, not filter-based — no exception list.",
+        "matcher": "Read|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/q1_dispatcher.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "_comment": "Phase 0 conservative permissions — no auto-install (anchor ④ + block_destructive_commands compatible). Smart Router cycle 2026-05-08 added explicit denies for parent-root command shells (defense-in-depth alongside MB-2 hook deny).",
+    "allow": [
+      "Read(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "Bash(ls:*)",
+      "Bash(df:*)",
+      "Bash(du:*)",
+      "Bash(file:*)",
+      "Bash(shasum:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(curl -sSL --max-time 120:*)",
+      "Bash(python3:*)"
+    ],
+    "deny": [
+      "Bash(pip3 install:*)",
+      "Bash(brew install:*)",
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Bash(chflags uchg:*)",
+      "Bash(curl * -X POST*)",
+      "Bash(curl * --data*)",
+      "Bash(curl * -d *)",
+      "Bash(curl * --upload-file*)",
+      "Bash(curl * -T *)",
+      "Bash(wget --post*)",
+      "Bash(*workflow_dispatch.py*)",
+      "Bash(*workflow_parser.py*)",
+      "SlashCommand(/dispatch-step*)",
+      "SlashCommand(/dispatch-all*)",
+      "SlashCommand(/resume*)",
+      "SlashCommand(/install*)",
+      "SlashCommand(/maintenance*)",
+      "SlashCommand(/setup-prompts*)",
+      "SlashCommand(/verify-prompts*)",
+      "SlashCommand(/run-prompts*)",
+      "SlashCommand(/resume-prompts*)",
+      "SlashCommand(/build-prd*)",
+      "SlashCommand(/proceed-planning*)"
+    ]
+  },
+  "env": {
+    "_comment": "AGW_CHILD_SOT_WRITER must be set to 'orchestrator' in any session that intends to write child/.claude/state.yaml or assertions.jsonl. AGW_PARENT_ROOT can override parent_genome.source_path resolution for MB-2 deny. AGW_BYPASS_MB2=1 disables MB-2 (parent build cycle only — never set in product-execution session).",
+    "AGW_CHILD_PHASE": "0"
+  }
+}

@@ -1,0 +1,73 @@
+# state.yaml — SOT (Single Source of Truth) Template
+# At workflow-execution time only the Orchestrator / Team Lead may modify this file (Absolute Rule 2).
+# All agents access it read-only.
+
+workflow:
+  name: "[Workflow Name]"
+  current_step: 1
+  status: "in_progress"     # in_progress | completed | failed
+
+  # Parent-genome metadata (lineage tracking — soul.md §0)
+  parent_genome:
+    source: "AgenticWorkflow"
+    version: "2026-02-20"
+    inherited_dna: ["absolute-criteria", "sot-pattern", "3-phase-structure", "4-layer-qa", "safety-hooks", "adversarial-review", "decision-log", "context-preservation", "cross-step-traceability", "domain-knowledge-structure"]
+
+  # Per-step output paths — Anti-Skip Guard verifies file presence + minimum size (100 bytes)
+  outputs:
+    # step-1: "research/collected-data.md"
+    # step-1-ko: "research/collected-data.ko.md"   # @translator translation
+    # step-2: "research/insights.md"
+
+  # (human) step state — Autopilot mode tracks auto-approval here
+  pending_human_action:
+    step: null               # Step number currently awaiting (human) action
+    options: []              # List of options
+
+  # --- Add when Agent Team is active (only while a (team) step is in progress) ---
+  # active_team:
+  #   name: "[team-name]"              # Name passed to TeamCreate
+  #   status: "partial"                # D-4: allowed values: partial (in progress) | all_completed (every Task complete)
+  #   tasks_completed: []              # Completed Task IDs
+  #   tasks_pending: []                # Pending Task IDs
+  #   completed_summaries:             # RLM Layer 2 — preserves team context across session restoration
+  #     task-1:
+  #       agent: "@[agent-name]"
+  #       model: "[opus|sonnet|haiku]"
+  #       output: "[output path]"
+  #       summary: "[task summary — 1–2 sentences]"
+  # completed_teams: []                # History of completed teams (audit trail)
+
+  # --- Add when Autopilot is active (canonical schema in AGENTS.md §5.1) ---
+  # autopilot:
+  #   enabled: false                   # true | false
+  #   decision_log_dir: "autopilot-logs/"
+  #   auto_approved_steps: []          # List of (human) steps that were auto-approved
+
+  # --- Add when pACS is active (AGENTS.md §5.4) ---
+  # pacs:
+  #   current_step_score: 72          # Current-step pACS = min(F, C, L)
+  #   dimensions:                     # 3-dimensional scoring result
+  #     F: 72                         # Factual Grounding
+  #     C: 85                         # Completeness
+  #     L: 78                         # Logical Coherence
+  #   weak_dimension: "F"             # Min-score dimension
+  #   pre_mortem_flag: null           # Pre-mortem Protocol weakness identifier (string)
+  #   history:                        # Per-step history
+  #     step-1: {score: 85, weak: "C"}
+  #     step-2: {score: 72, weak: "F"}
+
+  # --- Verification history (AGENTS.md §5.3) ---
+  # verification:
+  #   last_verified_step: 2            # Last step that passed verification
+  #   retries:                         # Retry history (max 10, max 15 under ULW)
+  #     step-2: 1                      # 1 retry occurred at step-2
+
+  # --- Domain Knowledge Structure (optional — enabled when built during the Research phase) ---
+  # domain_knowledge:
+  #   file: "domain-knowledge.yaml"
+  #   entity_count: 0
+  #   relation_count: 0
+  #   constraint_count: 0
+  #   built_at_step: null
+  #   last_validated: null

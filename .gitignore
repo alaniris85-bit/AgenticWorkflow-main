@@ -1,0 +1,33 @@
+.DS_Store
+__pycache__/
+*.pdf
+!coding-resource/*.pdf
+
+# Context Preservation System — session-specific runtime data
+.claude/context-snapshots/
+
+# D-1: Workflow runtime directories (generated during workflow execution)
+verification-logs/
+autopilot-logs/
+pacs-logs/
+review-logs/
+diagnosis-logs/
+translations/*
+!translations/glossary.yaml
+
+# TDD Guard toggle — personal workflow setting (not shared)
+.tdd-guard
+
+# Setup Hook logs — runtime diagnostics (regenerated on each run)
+.claude/hooks/*.log
+
+# Claude Code local-only settings (Claude Code convention — *.local.json never tracked)
+.claude/settings.local.json
+
+# Distribution archives — not tracked
+*.zip
+
+# Test runtime artifacts (D-6 — 7-day retention, manual sweep)
+tests/_artifacts/
+tests/_quarantine/
+tests/_e2e_fork/

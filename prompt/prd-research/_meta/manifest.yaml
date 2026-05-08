@@ -1,0 +1,378 @@
+# PRD Research Manifest
+# 모든 라운드와 파일의 중앙 색인. 라운드 추가 시 append.
+# 종합(synthesis) 단계에서 이 매니페스트만 읽으면 모든 자료 위치·메타 파악 가능.
+
+schema-version: 1.0
+project: AgenticWorkflow-main
+domain: vaccine-bio-qa-consulting
+last-updated: 2026-04-28
+
+rounds:
+  - round-id: round-01
+    slug: prd-direction
+    topic: "PRD.md 제작 방향 결정용 사전 심층조사"
+    status: completed
+    started: 2026-04-26
+    completed: 2026-04-26
+    framework: prompt/prd_teammate_executable.md (PHASE 1 only, PHASE 2-3 미실행)
+    assumption-axis: "API-LLM 의존(A) vs 완전 오프라인 로컬 LLM(B)"
+    teammates:
+      - id: 1
+        role: workflow-architect
+        agent-id: acd10a4b705e15a9b
+        focus: "워크플로우 구조·Hooks·sub-agent·SOT 단일 파일 격리"
+        raw-file: round-01-prd-direction/raw/teammate-1-workflow-architect.md
+        distilled-file: round-01-prd-direction/distilled/teammate-1-summary.md
+        local-execution-conflict: true  # Branch A 권고 일부 포함
+      - id: 2
+        role: scenario-explorer
+        agent-id: a5649fe9c779ecb1c
+        focus: "R&D QA·Pilot·GMP QA·RA CMC 4영역 자동화 시나리오 매트릭스"
+        raw-file: round-01-prd-direction/raw/teammate-2-scenario-explorer.md
+        distilled-file: round-01-prd-direction/distilled/teammate-2-summary.md
+        local-execution-conflict: true  # Branch A opt-in 권고
+      - id: 3
+        role: operator-analyst
+        agent-id: adeb521bf9136bb58
+        focus: "P1-P4 페르소나 마찰·NDA·IT 보안·CSV 부담"
+        raw-file: round-01-prd-direction/raw/teammate-3-operator-analyst.md
+        distilled-file: round-01-prd-direction/distilled/teammate-3-summary.md
+        local-execution-conflict: true  # P1·P3 한정 Branch A 가능 권고
+      - id: 4
+        role: sustainability-strategist
+        agent-id: a6bae2d8e7b54a888
+        focus: "토큰비용·하드웨어 TCO·deprecation·Annex 22 시행 일정"
+        raw-file: round-01-prd-direction/raw/teammate-4-sustainability-strategist.md
+        distilled-file: round-01-prd-direction/distilled/teammate-4-summary.md
+        local-execution-conflict: true  # Branch A 우선 결론
+    cross-cutting-files:
+      - round-01-prd-direction/cross-cutting/self-validation-3layer.md
+      - round-01-prd-direction/cross-cutting/parking-lot.md
+      - round-01-prd-direction/cross-cutting/inter-teammate-questions.md
+    context-files:
+      - round-01-prd-direction/00-context/original-prompt.md
+      - round-01-prd-direction/00-context/assumption-axis.md
+      - round-01-prd-direction/00-context/teammate-config.md
+      - round-01-prd-direction/00-context/open-questions-for-user.md
+    open-questions-count: 6  # Q-α~ζ
+    parking-lot-items: 22    # 4 teammate 합산 (T1=7, T2=10, T3=11, T4=8 — 일부 중복 포함)
+    inter-teammate-questions: 12  # 4 teammate × 3 질문
+    user-decision-pending: true
+    synthesis-trigger: "사용자 Q-α~ζ 답변 또는 후속 라운드 트리거 결정 시"
+
+  - round-id: round-02
+    slug: tech-theory-deepdive
+    topic: "기술·이론 축 심층조사 (Platform / Configuration / Orchestration / Integration / Theory)"
+    status: completed
+    started: 2026-04-27
+    completed: 2026-04-27
+    framework: prompt/Technology_Development_DeepDive_PRD_Teammate_Executable.md (PHASE 1 only — PHASE 2-3-4 미실행)
+    axis-name: tech-theory
+    assumption-axis: "로컬 실행 가정 하 5축 동시 sub-Branch 분기 (1.1/1.2 Maximum vs Limit-Aware, 2.1/2.2 Minimal vs Precision, 3.1/3.2 Lightweight vs Advanced, 4.1/4.2 Minimal vs Active, 5.1/5.2 Modern vs Classical)"
+    parent-assumption-from-round-01: "Branch B(완전 오프라인 로컬) 가정 하에 진입. 사용자 새 anchor ②가 1차 Q-β를 사실상 닫음."
+    teammates:
+      - id: 1
+        role: platform-capability-researcher
+        agent-id: aec0bef00c458f80a
+        focus: "Claude Code 27 hook · Subagent · Skill · MCP · Vision · WebFetch · Sandbox 활용·한계, 인용/스크린샷/하이퍼링크 충족도"
+        raw-file: round-02-tech-theory-deepdive/raw/teammate-1-platform-capability-researcher.md
+        distilled-file: round-02-tech-theory-deepdive/distilled/teammate-1-summary.md
+        sources-count: 38
+        local-execution-conflict: true  # WebFetch/WebSearch ❌LOCAL-BLOCKED 식별
+        local-execution-tag-counts: { ok: 6, partial: 4, blocked: 2 }
+      - id: 2
+        role: configuration-architect
+        agent-id: acbd3163d4be7e756
+        focus: "CLAUDE.md 6계층 · Subagent 6 토폴로지 · Skills 5종 · Hook 14 이벤트 매핑 · 토큰 정량 모델"
+        raw-file: round-02-tech-theory-deepdive/raw/teammate-2-configuration-architect.md
+        distilled-file: round-02-tech-theory-deepdive/distilled/teammate-2-summary.md
+        sources-count: 25
+        local-execution-conflict: true  # Playwright MCP 송신 + WebFetch
+        local-execution-tag-counts: { ok: 8, partial: 5, blocked: 1 }
+      - id: 3
+        role: orchestration-engineer
+        agent-id: ab0bb5baebc79402c
+        focus: "단일 세션 직렬 vs 멀티 subagent 병렬 · ReAct/Self-RAG/CRAG/Reflexion · L0/L1/L1.5/L2 4계층 게이트 · RB1-RB3 재시도"
+        raw-file: round-02-tech-theory-deepdive/raw/teammate-3-orchestration-engineer.md
+        distilled-file: round-02-tech-theory-deepdive/distilled/teammate-3-summary.md
+        sources-count: 14
+        local-execution-conflict: true  # CRAG web fallback, fact-checker web 접근
+        local-execution-tag-counts: { ok: 9, partial: 4, blocked: 0 }
+      - id: 4
+        role: integration-specialist
+        agent-id: afa3d69db3692b6d6
+        focus: "60+ 도구 ✅/⚠️/❌ 분류 (PDF/OCR/벡터DB/임베딩/로컬LLM/웹·스크린샷/MCP/링크검증). Phase 1→2→3 단계적 도입"
+        raw-file: round-02-tech-theory-deepdive/raw/teammate-4-integration-specialist.md
+        distilled-file: round-02-tech-theory-deepdive/distilled/teammate-4-summary.md
+        sources-count: 60
+        local-execution-conflict: true  # 10+개 ❌ 도구 명시 식별 (Naver Clova / Pinecone / Voyage / Cohere / HyperCLOVA / Perma.cc 등)
+        local-execution-tag-counts: { ok: 25, partial: 12, blocked: 10 }
+      - id: 5
+        role: theory-foundation-expert
+        agent-id: abfb3bc54159602bc
+        focus: "Modern Agentic (ReAct/Self-RAG/CRAG/GraphRAG/HyDE/RAPTOR/LongRAG/ALCE/RAGAS) + Classical (Unix/BM25/PROV/Bulkhead/SOT/Audit). 25+ 1차 논문 인용"
+        raw-file: round-02-tech-theory-deepdive/raw/teammate-5-theory-foundation-expert.md
+        distilled-file: round-02-tech-theory-deepdive/distilled/teammate-5-summary.md
+        sources-count: 25
+        local-execution-conflict: true  # Self-RAG 파인튜닝 / CRAG web / RAGAS SaaS
+        local-execution-tag-counts: { ok: 16, partial: 7, blocked: 2 }
+    cross-cutting-files:
+      - round-02-tech-theory-deepdive/cross-cutting/self-validation-3layer.md
+      - round-02-tech-theory-deepdive/cross-cutting/parking-lot.md
+      - round-02-tech-theory-deepdive/cross-cutting/inter-teammate-questions.md
+      - round-02-tech-theory-deepdive/cross-cutting/conflicts-with-round-01.md
+    context-files:
+      - round-02-tech-theory-deepdive/00-context/original-prompt.md
+      - round-02-tech-theory-deepdive/00-context/assumption-axis.md
+      - round-02-tech-theory-deepdive/00-context/teammate-config.md
+      - round-02-tech-theory-deepdive/00-context/open-questions-for-user.md
+    open-questions-count: 15  # 이월 5 (Q-α 부분/γ/δ/ε/ζ) + 신규 11 (Q-η ~ Q-ρ)
+    parking-lot-items: 38  # 5 teammate 합산 51개 → 중복 제거 38
+    inter-teammate-questions: 15  # 합의 10 + 충돌 8 + 미해결 5 일부 중복
+    cross-round-conflicts-with-r01: 8
+    cross-round-alignments-with-r01: 8
+    user-decision-pending: true
+    synthesis-trigger: "사용자 신규 Q-η~ρ + 이월 Q-α/γ/δ/ε/ζ 답변 또는 후속 라운드(round-03 PHASE 2 토론 또는 사용자 입력 라운드) 트리거 결정 시"
+
+  - round-id: round-03
+    slug: coding-implementation-deepdive
+    topic: "코딩·구현 기술 축 심층조사 (8 teammate 변형 — framework 5×2 대비 도메인 추가 분기 +3 + 역방향 점검 분기 +1)"
+    status: completed
+    started: 2026-04-27
+    completed: 2026-04-27
+    framework: prompt/Coding_Implementation_DeepDive_PRD_Teammate_Executable.md (PHASE 1 only — PHASE 2-3-4 미실행). framework 원본 5 teammate × Branch X.1+X.2 구조를 도메인 임계 추가 분기로 변형 — 상세: round-03-coding-implementation-deepdive/cross-cutting/framework-deviation.md
+    axis-name: coding-implementation
+    assumption-axis: "QA 참모 시스템 구현 — 코딩 축 5영역(framework 매핑) + 도메인 임계 2영역(RAG, Citation) + 트렌드 통합 1영역 + 역방향 점검 1영역 = 8 teammate 동시 분기. 1·2차 결정(Branch B + anchor ② + 5축 기술·이론) 위에 진입"
+    parent-assumption-from-rounds: "round-01 Branch B(완전 오프라인) + round-02 anchor ②(데이터 외부 전송 ZERO) + round-02 식별된 5축 기술·이론 결정 위에 코드 수준 구현 패턴 추가"
+    framework-deviation: true
+    framework-deviation-note: "5 teammate × Branch X.1+X.2 구조 부분 채택 (T1/T4/T5/T6=결합 + T2/T3/T7/T8=NEW). 변형 사유·영향·정합성 cross-cutting/framework-deviation.md 박제."
+    teammates:
+      - id: 1
+        role: workflow-orchestration-architect
+        agent-id: ab4b9a478250a3b37
+        focus: "framework Branch 1.1+1.2+2.1+2.2 결합 — 선언적 vs 절차적 workflow.md + 중앙형 vs 분산 오케스트레이션 (QA 인용 도메인). Claude Code sub-agent isolated context 천장 식별"
+        raw-file: round-03-coding-implementation-deepdive/raw/teammate-1-workflow-orchestration-architect.md
+        distilled-file: round-03-coding-implementation-deepdive/distilled/teammate-1-summary.md
+        sources-count: 0
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 10, partial: 3, blocked: 0 }
+      - id: 2
+        role: local-rag-specialist
+        agent-id: ae01449c9adf894c1
+        focus: "도메인 임계 NEW — Docling+PyMuPDF / Tesseract+PaddleOCR / 계층 청킹 / BGE-M3 / LanceDB / BGE-reranker-v2-m3. 규제 도메인 Top 3 실패 모드 식별"
+        raw-file: round-03-coding-implementation-deepdive/raw/teammate-2-local-rag-specialist.md
+        distilled-file: round-03-coding-implementation-deepdive/distilled/teammate-2-summary.md
+        sources-count: 0
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 12, partial: 0, blocked: 4 }
+      - id: 3
+        role: citation-page-capture-specialist
+        agent-id: ad415d882e0975520
+        focus: "도메인 임계 NEW — PyMuPDF 캡처+하이라이트, Skim/Chrome Mac 하이퍼링크, NFC verbatim + 시각 재독 sub-agent verifier loop. 18 외부 인용"
+        raw-file: round-03-coding-implementation-deepdive/raw/teammate-3-citation-page-capture-specialist.md
+        distilled-file: round-03-coding-implementation-deepdive/distilled/teammate-3-summary.md
+        sources-count: 18
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 8, partial: 3, blocked: 0 }
+      - id: 4
+        role: skills-hooks-commands-developer
+        agent-id: explore-subagent-no-id-returned
+        focus: "framework Branch 3.1+3.2 결합 — 기존 인프라 감사 + 5 sub-agent + 4 skill + 5 hook + 5 command + MCP 명시 LOCAL 태그. 범용(3.1) 최대화"
+        raw-file: round-03-coding-implementation-deepdive/raw/teammate-4-skills-hooks-commands-developer.md
+        distilled-file: round-03-coding-implementation-deepdive/distilled/teammate-4-summary.md
+        sources-count: 0
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 12, partial: 3, blocked: 2 }
+      - id: 5
+        role: verification-quality-coder
+        agent-id: a1acd8804ff6518a5
+        focus: "framework Branch 4.1+4.2 결합 — 기존 4계층 게이트 + 5 신규 검증기(Faithfulness/Existence/In-Context/Self-Consistency/Adversarial). 답변당 40-60K 토큰 / 60-120s 비용 현실. 8 규제 환각 패턴"
+        raw-file: round-03-coding-implementation-deepdive/raw/teammate-5-verification-quality-coder.md
+        distilled-file: round-03-coding-implementation-deepdive/distilled/teammate-5-summary.md
+        sources-count: 5
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 5, partial: 1, blocked: 0 }
+      - id: 6
+        role: state-recovery-coder
+        agent-id: explore-subagent-no-id-returned
+        focus: "framework Branch 5.1+5.2 결합 — 5 상태 면 분해(질문/코퍼스/증거/아카이브/트렌드). 단일 작성자 규율. SQLite + LanceDB + filesystem PNG. 머신 스왑 tar 번들"
+        raw-file: round-03-coding-implementation-deepdive/raw/teammate-6-state-recovery-coder.md
+        distilled-file: round-03-coding-implementation-deepdive/distilled/teammate-6-summary.md
+        sources-count: 0
+        local-execution-conflict: false
+        local-execution-tag-counts: { ok: 6, partial: 0, blocked: 0 }
+      - id: 7
+        role: web-research-integrator
+        agent-id: a33f153a3d478a71f
+        focus: "도메인 임계 NEW — 4-Tier 적층(WebSearch+WebFetch / Playwright sub-agent / RSS / Wayback). 스냅샷 트리플(html+DOM+screenshot+sha256). Trend ≠ Fact 구분"
+        raw-file: round-03-coding-implementation-deepdive/raw/teammate-7-web-research-integrator.md
+        distilled-file: round-03-coding-implementation-deepdive/distilled/teammate-7-summary.md
+        sources-count: 0
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 3, partial: 6, blocked: 3 }
+      - id: 8
+        role: adversarial-coverage-auditor
+        agent-id: a67c6d97b31cc188e
+        focus: "역방향 NEW (framework PHASE 4 별도 teammate화) — 20 갭 식별 + Top 5 위험. G1 API egress / G3 lifecycle / G4 authority / G5 abstention / G6 eval set 등"
+        raw-file: round-03-coding-implementation-deepdive/raw/teammate-8-adversarial-coverage-auditor.md
+        distilled-file: round-03-coding-implementation-deepdive/distilled/teammate-8-summary.md
+        sources-count: 0
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 0, partial: 0, blocked: 0 }  # 갭 식별 — 카운트 부적용
+    cross-cutting-files:
+      - round-03-coding-implementation-deepdive/cross-cutting/self-validation-3layer.md
+      - round-03-coding-implementation-deepdive/cross-cutting/parking-lot.md
+      - round-03-coding-implementation-deepdive/cross-cutting/inter-teammate-questions.md
+      - round-03-coding-implementation-deepdive/cross-cutting/conflicts-with-round-01-and-02.md
+      - round-03-coding-implementation-deepdive/cross-cutting/framework-deviation.md
+    context-files:
+      - round-03-coding-implementation-deepdive/00-context/original-prompt.md
+      - round-03-coding-implementation-deepdive/00-context/assumption-axis.md
+      - round-03-coding-implementation-deepdive/00-context/teammate-config.md
+      - round-03-coding-implementation-deepdive/00-context/open-questions-for-user.md
+    open-questions-count: 21  # 신규 6 (Q-σ ~ Q-ψ) + 이월 1차 5 (Q-α/γ/δ/ε/ζ) + 이월 2차 11 (Q-η ~ ρ) — 일부 중복
+    parking-lot-items: 47  # 8 teammate 합산 raw — 카테고리 통합 후 60개 항목
+    inter-teammate-questions: 33  # 합의 10 + 충돌 8 + 미해결 15
+    cross-round-conflicts-with-r02: 6  # CF23-01~06
+    cross-round-alignments-with-r01-r02: 10  # AL3-01~10
+    cross-round-new-findings: 17  # N3-01~17
+    user-decision-pending: true
+    synthesis-trigger: "사용자 신규 Q-σ~ψ + 이월 Q-α/γ/δ/ε/ζ/λ 답변 또는 후속 라운드(round-04 PHASE 2 토론 또는 framework 원본 5×2 재실행 또는 사용자 입력 라운드 또는 External Integration DeepDive) 트리거 결정 시"
+
+  - round-id: round-04
+    slug: external-integration-deepdive
+    topic: "외부 연동 기술 축 심층조사 (8 teammate 변형 — framework 5×2 대비 결합 4 + 도메인 임계 NEW 3 + 역방향 점검 1, 사용자 4차 anchor: OpenAI/Gemini 구독 CLI 강제)"
+    status: completed
+    started: 2026-04-27
+    completed: 2026-04-28
+    framework: prompt/External_Integration_DeepDive_PRD_Teammate_Executable.md (PHASE 1 only — PHASE 2-3-4 미실행). framework 원본 5 teammate × Branch X.1+X.2 구조를 도메인 고정 제약(OpenAI/Gemini 구독 CLI) + 도메인 임계(공공 데이터 소스) + 역방향 점검 추가로 변형 — 상세: round-04-external-integration-deepdive/cross-cutting/framework-deviation.md
+    axis-name: external-integration
+    assumption-axis: "외부 연동 — LLM 구독 CLI 2축 (도메인 고정 제약) + MCP 생태계 1축 + 로컬 CLI 1축 + 공공 데이터 소스 1축 + 데이터 흐름 1축 + 신뢰성·폴백 1축 + 사각지대 점검 1축 = 8 teammate 동시 분기"
+    parent-assumption-from-rounds: "round-01 Branch B(완전 오프라인) + round-02 anchor ②(데이터 외부 전송 ZERO) + round-03 8영역 코딩·구현 패턴 위에 외부 경계면 패턴 추가"
+    new-anchor-introduced: "subscription-cli-only-for-openai-gemini — 사용자 4차 turn에서 도입. API 키 경로 일체 BLOCKED. Codex CLI 'Sign in with ChatGPT' / gemini-cli 'Login with Google' OAuth만 허용"
+    framework-deviation: true
+    framework-deviation-note: "5 teammate × Branch X.1+X.2 (10 sub-Branch) 구조 부분 채택 (T1/T2/T6/T7=Branch X.1+X.2 결합 + T3/T4/T5=NEW 도메인 임계 + T8=PHASE 4 별도 teammate화). round-03 동일 패턴. 변형 사유·매핑·재실행 incident: cross-cutting/framework-deviation.md"
+    teammates:
+      - id: 1
+        role: mcp-server-specialist
+        agent-id: a0614aa34f7213192  # 재실행 후 정상 (1차 ac947f0ba5820d157 레이트리밋)
+        focus: "Branch 1.1 (Rich) + 1.2 (Minimal+Custom) 결합 — Anthropic 공식 7 active + community + custom 후보. 사용자 anchor 위반 community MCP (OpenAI/Gemini API key 래핑) 모두 BLOCKED. 커스텀 regulatory-pdf-citation + skim-deeplink MCP 신규 개발 필수"
+        raw-file: round-04-external-integration-deepdive/raw/teammate-1-mcp-server-specialist.md
+        distilled-file: round-04-external-integration-deepdive/distilled/teammate-1-summary.md
+        sources-count: 25
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 11, partial: 5, blocked: 4 }
+        cli-subscription-compliance: ok
+        retry-incident: true
+      - id: 2
+        role: local-tool-integration-expert
+        agent-id: a89a76be287a2e82f
+        focus: "Branch 2.1 (Heavy) + 2.2 (Light) 결합 — macOS 26.2 Apple Silicon 실측. PyMuPDF/mutool/poppler/Skim/Apple Vision OCR/fswatch/launchd. 3 검증된 파이프라인 코드. macOS 함정 8개. PyMuPDF AGPL 영향 박제"
+        raw-file: round-04-external-integration-deepdive/raw/teammate-2-local-tool-integration-expert.md
+        distilled-file: round-04-external-integration-deepdive/distilled/teammate-2-summary.md
+        sources-count: 12
+        local-execution-conflict: false
+        local-execution-tag-counts: { ok: 28, partial: 3, blocked: 2 }
+        cli-subscription-compliance: n/a
+        retry-incident: false
+      - id: 3
+        role: openai-subscription-cli-specialist
+        agent-id: ac5359d8b872cff6b
+        focus: "도메인 고정 제약 NEW — OpenAI Codex CLI (@openai/codex@0.125.0) 'Sign in with ChatGPT' OAuth PRIMARY. 6 BLOCKED 경로 박제. macOS Keychain 'Codex Auth' 토큰 저장 권고. headless `codex exec --json --skip-git-repo-check --ephemeral`. PRD 11 reflection points"
+        raw-file: round-04-external-integration-deepdive/raw/teammate-3-openai-subscription-cli-specialist.md
+        distilled-file: round-04-external-integration-deepdive/distilled/teammate-3-summary.md
+        sources-count: 16
+        local-execution-conflict: false
+        local-execution-tag-counts: { ok: 2, partial: 0, blocked: 6 }
+        cli-subscription-compliance: ok-primary
+        retry-incident: false
+      - id: 4
+        role: gemini-subscription-cli-specialist
+        agent-id: ac099aab7c4300dc5
+        focus: "도메인 고정 제약 NEW — gemini-cli @google/gemini-cli 'Login with Google' OAuth PRIMARY. 6 BLOCKED 박제 (Google ToS 명시 위반: 제3자 OAuth 토큰 프록시). 쿼터 매트릭스 (Free 1k/day, AI Pro 1.5k/day, Ultra 2k/day). PRD 5 reflection points"
+        raw-file: round-04-external-integration-deepdive/raw/teammate-4-gemini-subscription-cli-specialist.md
+        distilled-file: round-04-external-integration-deepdive/distilled/teammate-4-summary.md
+        sources-count: 12
+        local-execution-conflict: false
+        local-execution-tag-counts: { ok: 1, partial: 1, blocked: 6 }
+        cli-subscription-compliance: ok-primary
+        retry-incident: false
+      - id: 5
+        role: public-data-source-connector
+        agent-id: a285e2a92395ab2ea  # 재실행 후 정상 (1차 a8651b7e9794d5d7a 레이트리밋)
+        focus: "도메인 임계 NEW — 29 공공 데이터 소스 매트릭스. 인용 deep-link 5대 승자 (eCFR/EUR-Lex/ICH/PubMed/Wayback). USP-NF/Ph.Eur LOCAL-BLOCKED (페이월). 권장 로컬 캐시 아키텍처 + 라이선스 매트릭스. PRD 12 reflection points"
+        raw-file: round-04-external-integration-deepdive/raw/teammate-5-public-data-source-connector.md
+        distilled-file: round-04-external-integration-deepdive/distilled/teammate-5-summary.md
+        sources-count: 38
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 17, partial: 9, blocked: 3 }
+        cli-subscription-compliance: n/a
+        retry-incident: true
+      - id: 6
+        role: data-flow-architect
+        agent-id: a40b171507e2b3960
+        focus: "Branch 4.1 (Real-Time) + 4.2 (Batch) 결합 — 11 연산 real-time/batch 분류. 3 mermaid 흐름도. APFS atomic write 6 idiom (`_context_lib.py:2257-2285` 재사용). 5 state surfaces YAML 물리적 분리. SQLite WAL evidence chain DDL + JSONL mirror"
+        raw-file: round-04-external-integration-deepdive/raw/teammate-6-data-flow-architect.md
+        distilled-file: round-04-external-integration-deepdive/distilled/teammate-6-summary.md
+        sources-count: 8
+        local-execution-conflict: false
+        local-execution-tag-counts: { ok: 14, partial: 5, blocked: 0 }
+        cli-subscription-compliance: ok
+        retry-incident: false
+      - id: 7
+        role: reliability-fallback-engineer
+        agent-id: a8c4f3219d5858ed7
+        focus: "Branch 5.1 (Fail-Fast) + 5.2 (Graceful) 결합 — 인용 fail-fast / 보강 graceful. 7 패턴 (preflight/decorrelated jitter/Hystrix circuit/timeout budget/idempotency/bulkhead/safe wrappers). Top-10 폴백 체인. 6 DR 플레이북. 사용자 anchor의 런타임 enforcement 메커니즘 정의"
+        raw-file: round-04-external-integration-deepdive/raw/teammate-7-reliability-fallback-engineer.md
+        distilled-file: round-04-external-integration-deepdive/distilled/teammate-7-summary.md
+        sources-count: 8
+        local-execution-conflict: false
+        local-execution-tag-counts: { ok: 17, partial: 6, blocked: 0 }
+        cli-subscription-compliance: ok-enforcement
+        retry-incident: false
+      - id: 8
+        role: adversarial-coverage-auditor
+        agent-id: a6dbfb6c8387f662c  # 재실행 후 정상 (1차 a256c873cdbdd4e89 fact-checker subagent 레이트리밋, 2차 general-purpose로 변경)
+        focus: "역방향 NEW (framework PHASE 4 별도 teammate화, round-03 동일 패턴) — 20 누락 축 + 15 사용자-임팩트 ranked blind spots + 11 사용자 결정 질문 + 6 예상 충돌 + 12 PRD compliance gap"
+        raw-file: round-04-external-integration-deepdive/raw/teammate-8-adversarial-coverage-auditor.md
+        distilled-file: round-04-external-integration-deepdive/distilled/teammate-8-summary.md
+        sources-count: 0  # 갭 식별 mandate
+        local-execution-conflict: true
+        local-execution-tag-counts: { ok: 0, partial: 0, blocked: 0 }  # 부적용
+        cli-subscription-compliance: ok-edge-case-survey
+        retry-incident: true
+    cross-cutting-files:
+      - round-04-external-integration-deepdive/cross-cutting/self-validation-3layer.md
+      - round-04-external-integration-deepdive/cross-cutting/parking-lot.md
+      - round-04-external-integration-deepdive/cross-cutting/inter-teammate-questions.md
+      - round-04-external-integration-deepdive/cross-cutting/conflicts-with-rounds-01-02-03.md
+      - round-04-external-integration-deepdive/cross-cutting/framework-deviation.md
+      - round-04-external-integration-deepdive/cross-cutting/subscription-cli-compliance-matrix.md  # 신규 kind — 사용자 4차 anchor 횡단 매트릭스
+    context-files:
+      - round-04-external-integration-deepdive/00-context/original-prompt.md
+      - round-04-external-integration-deepdive/00-context/assumption-axis.md
+      - round-04-external-integration-deepdive/00-context/teammate-config.md
+      - round-04-external-integration-deepdive/00-context/open-questions-for-user.md
+    open-questions-count: 30  # 신규 9 (Q-ω-A/C/D/E/F/G/I/J/K, B/H 결번) + 이월 1차 5 + 이월 2차 11 + 이월 3차 7 = 32 일부 중복
+    parking-lot-items: 70  # 8 teammate 합산 raw — 카테고리 통합 후 52
+    inter-teammate-questions: 38  # 합의 15 (AL4-01~10 + AL4-11~15) + 충돌 6 (CF4-01~06) + 미해결 17 (UN4-01~17)
+    cross-round-conflicts-with-r01-r02-r03: 6  # CF4-01~06
+    cross-round-alignments-with-r01-r02-r03: 15  # AL4-01~15
+    cross-round-new-findings: 35  # N4-01~35
+    retry-incidents: 3  # T1, T5, T8 (1차 레이트리밋, 2차 정상)
+    user-decision-pending: true
+    synthesis-trigger: "사용자 신규 Q-ω-A·B·C·D·E·F·G·I·J·K 답변 + 이월 미해결 (Q-α/γ/δ/ε/ζ/η~ρ/σ~ψ/λ) 또는 후속 라운드 (round-05 PHASE 2 외부 연동 토론 / PHASE 3 시나리오 / framework 원본 5×2 재실행 / 누적 종합) 트리거 결정 시"
+
+# Pending rounds (placeholders)
+pending-rounds: []
+
+# 누적 통계
+totals:
+  rounds-completed: 4
+  raw-files: 25  # round-01: 4 + round-02: 5 + round-03: 8 + round-04: 8
+  distilled-files: 25
+  cross-cutting-files: 18  # round-01: 3 + round-02: 4 + round-03: 5 + round-04: 6
+  context-files: 16  # round-01: 4 + round-02: 4 + round-03: 4 + round-04: 4
+  total-files: 90  # 89 + 1 root README
+  estimated-words: ~220000  # round-01 ~14K + round-02 ~66K + round-03 ~60K + round-04 ~80K (raw 8 합산 추정)
+  retry-incidents-total: 3  # round-04에서 처음 (T1·T5·T8 레이트리밋 후 정상 재실행)

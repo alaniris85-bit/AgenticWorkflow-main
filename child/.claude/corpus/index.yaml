@@ -1,0 +1,205 @@
+schema_version: 1
+generated_ts: '2026-05-06T00:00:00Z'
+total_seeds_post_step3_resolution: 10
+original_user_assertion_step2: 13
+sha256_sample_verification: PASS (3-of-10 spot-check via shasum -a 256, 2026-05-07 — matches index entries byte-for-byte)
+disk_usage_verification: PASS (6.6M via du -sh, matches report's 6.59 MB ±0.01 rounding, 2026-05-07)
+records:
+- id: ICH-Q5E
+  area: RnD
+  title: Comparability of Biotechnological/Biological Products Subject to Changes in their Manufacturing Process
+  version: Step 4, 18 November 2004
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: 7217aacb0217ad8024a1a7aa6e7374449418eb47aebc0cf6311dd539ed17578c
+  sha256_provenance: local_canonical (no_published_checksum)
+  source_url: https://database.ich.org/sites/default/files/Q5E%20Guideline.pdf
+  storage_path: .claude/corpus/RnD/ICH-Q5E.pdf
+  bytes: 216021
+  page_count: 16
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  pdf_header: '%PDF-1.5'
+  digital_vs_scanned: skipped_pymupdf_unavailable
+- id: ICH-Q5A
+  area: RnD
+  title: Viral Safety Evaluation of Biotechnology Products Derived from Cell Lines of Human or Animal Origin (R2)
+  version: Step 4, R2, 1 November 2023
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: 438f9f22a063303a009da4fb92982a28c2209e593dec711df3307d2c8e4dcd49
+  sha256_provenance: local_canonical (no_published_checksum)
+  source_url: https://database.ich.org/sites/default/files/ICH_Q5A(R2)_Guideline_2023_1101.pdf
+  storage_path: .claude/corpus/RnD/ICH-Q5A.pdf
+  bytes: 1143216
+  page_count: 52
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  pdf_header: '%PDF-1.7'
+  digital_vs_scanned: skipped_pymupdf_unavailable
+- id: ICH-Q6B
+  area: RnD
+  title: 'Specifications: Test Procedures and Acceptance Criteria for Biotechnological/Biological Products'
+  version: Step 4, 10 March 1999
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: 7d07865fce01761776698eea530838db208ed442a1bc961a6376ec7848963718
+  sha256_provenance: local_canonical (no_published_checksum)
+  source_url: https://database.ich.org/sites/default/files/Q6B%20Guideline.pdf
+  storage_path: .claude/corpus/RnD/ICH-Q6B.pdf
+  bytes: 248248
+  page_count: 20
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  pdf_header: '%PDF-1.5'
+  digital_vs_scanned: skipped_pymupdf_unavailable
+- id: ICH-Q8
+  area: Pilot
+  title: Pharmaceutical Development (R2)
+  version: Step 4, R2, August 2009
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: 28aa1456a866bf69efc9dc0383a3d62768830f25e935397aaa71aa1f16bb023a
+  sha256_provenance: local_canonical (no_published_checksum)
+  source_url: https://database.ich.org/sites/default/files/Q8(R2)%20Guideline.pdf
+  storage_path: .claude/corpus/Pilot/ICH-Q8.pdf
+  bytes: 576672
+  page_count: 28
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  pdf_header: '%PDF-1.5'
+  digital_vs_scanned: skipped_pymupdf_unavailable
+- id: ICH-Q9
+  area: Pilot
+  title: Quality Risk Management (R1)
+  version: Step 4, R1, 19 December 2022
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: 3bbc860385b2630372c81eebb82ba74ae643ef383ce94b5e01d26bbd0b9883fb
+  sha256_provenance: local_canonical (no_published_checksum)
+  source_url: https://database.ich.org/sites/default/files/ICH_Q9(R1)_Guideline_Step4_2022_1219.pdf
+  storage_path: .claude/corpus/Pilot/ICH-Q9.pdf
+  bytes: 590648
+  page_count: 29
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  pdf_header: '%PDF-1.7'
+  digital_vs_scanned: skipped_pymupdf_unavailable
+- id: ICH-Q10
+  area: Pilot
+  title: Pharmaceutical Quality System
+  version: Step 4, 4 June 2008
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: 396b99197692a2fd386089b886dc7345e22b726fd6ebd0bbb5d2a0173b0ec292
+  sha256_provenance: local_canonical (no_published_checksum)
+  source_url: https://database.ich.org/sites/default/files/Q10%20Guideline.pdf
+  storage_path: .claude/corpus/Pilot/ICH-Q10.pdf
+  bytes: 351615
+  page_count: 21
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  pdf_header: '%PDF-1.5'
+  digital_vs_scanned: skipped_pymupdf_unavailable
+- id: ICH-Q11
+  area: Pilot
+  title: Development and Manufacture of Drug Substances
+  version: Step 4, 1 May 2012
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: 7a1b2842802cb60b7ab3702bde129437d9269c8c3f9c31447003152135948299
+  sha256_provenance: local_canonical (no_published_checksum)
+  source_url: https://database.ich.org/sites/default/files/Q11%20Guideline.pdf
+  storage_path: .claude/corpus/Pilot/ICH-Q11.pdf
+  bytes: 682080
+  page_count: 30
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  pdf_header: '%PDF-1.5'
+  digital_vs_scanned: skipped_pymupdf_unavailable
+- id: FDA-21CFR-Part211-600
+  area: GMP
+  title: '21 CFR Part 211 (CGMP for Finished Pharmaceuticals) + 21 CFR Part 600 (Biological Products: General) — eCFR XML export, combined'
+  version: Title 21, latest_issue_date 2026-05-04 (up_to_date_as_of 2026-05-05)
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: d601cfcdafabc92ed5d884c2c428b6a6688b6da8403653f82927e6a86d965af8
+  sha256_provenance: local_canonical (eCFR has no published checksum; combined-file hash)
+  source_url: https://www.ecfr.gov/api/versioner/v1/full/2026-05-04/title-21.xml?part=211 + ?part=600
+  storage_path: .claude/corpus/GMP/FDA-21CFR-Part211-600.xml
+  component_files:
+  - path: .claude/corpus/GMP/FDA-21CFR-Part211.xml
+    sha256: 300ec712c2ace2ca637cfa508a3111a07aa6f7ed571ae79f0981d5fb80a1ccc0
+    bytes: 96559
+  - path: .claude/corpus/GMP/FDA-21CFR-Part600.xml
+    sha256: 3f0e0d2e8554b077f7cc15585a592b46e099ce6b3ef739984ee0fbf57e3b45d8
+    bytes: 85586
+  bytes: 182145
+  page_count: null
+  page_count_method: n/a (XML format, not PDF)
+  language: en
+  format: XML
+  digital_vs_scanned: n/a_xml_format
+- id: EU-GMP-Annex-1-2-15
+  area: GMP
+  title: EU GMP Annex 1 (Manufacture of Sterile Medicinal Products) + Annex 2 (Manufacture of Biological Active Substances and Medicinal Products for Human Use) + Annex 15 (Qualification and Validation)
+  version: 'Annex 1: 2022-08-25; Annex 2: 2018; Annex 15: 2015-10'
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256_combined: n/a_multi_file_seed
+  sha256_provenance: local_canonical (EMA has no published checksum)
+  source_url: https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en
+  storage_path: .claude/corpus/GMP/ (3 files)
+  component_files:
+  - path: .claude/corpus/GMP/EU-GMP-Annex-1.pdf
+    url: https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf
+    sha256: add86ed65ac9dbf007352a11ad102089c2225087d9a79f7cd4a8d75b2946a2ff
+    bytes: 618982
+    page_count: 59
+    pdf_header: '%PDF-1.7'
+  - path: .claude/corpus/GMP/EU-GMP-Annex-2.pdf
+    url: https://health.ec.europa.eu/system/files/2019-02/2018_annex2_en_0.pdf
+    sha256: bd8001cde4cee7dd98ea9c0f612b2bbc6688da4ca1500bfcb71f49a2b31a2d86
+    bytes: 486867
+    page_count: 25
+    pdf_header: '%PDF-1.5'
+  - path: .claude/corpus/GMP/EU-GMP-Annex-15.pdf
+    url: https://health.ec.europa.eu/system/files/2016-11/2015-10_annex15_0.pdf
+    sha256: 1c3dbbbdf058fd2e0ef2da69192279e6e4bb13d3383bbd6fcb8a9da9b339c1cf
+    bytes: 96427
+    page_count: 16
+    pdf_header: '%PDF-1.7'
+  bytes: 1202276
+  page_count: 100
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  digital_vs_scanned: skipped_pymupdf_unavailable
+- id: ICH-M4Q
+  area: RA-CMC
+  title: 'M4Q (R1) — The Common Technical Document for the Registration of Pharmaceuticals for Human Use: Quality (CTD Module 3 overall)'
+  version: Step 4, R1, 12 September 2002
+  download_ts: '2026-05-06T00:00:00Z'
+  sha256: c3edcf44203ad72b9eb0e01bfa3cfbcb6ab4ad6e78304bc985e3a1a03bedff58
+  sha256_provenance: local_canonical (no_published_checksum)
+  source_url: https://database.ich.org/sites/default/files/M4Q_R1_Guideline.pdf
+  storage_path: .claude/corpus/RA-CMC/ICH-M4Q.pdf
+  bytes: 273075
+  page_count: 24
+  page_count_method: stdlib_regex_/Type_/Page (PyMuPDF unavailable)
+  language: en
+  pdf_header: '%PDF-1.4'
+  digital_vs_scanned: skipped_pymupdf_unavailable
+  notes: 'ICH publishes M4Q as a SINGLE document covering Module 3 overall plus sections 3.2.S, 3.2.P, 3.2.R. Step 3 user decision (substantive interpretation): the 3 sub-section seeds (3.2.S/3.2.P/3.2.R)
+    are collapsed into this single ICH-M4Q.pdf record via internal_sections list. Receipt sec 3.2 D-2 reduced from 13 -> 10 seeds (R&D 3 + Pilot 4 + GMP 2 + RA-CMC 1). Substantive coverage = 4 sections
+    via internal headings; physical file count = 1.'
+  internal_sections:
+  - section_id: ICH-M4Q-3.2.S
+    section_anchor: Module 3.2.S Drug Substance
+    note: covered by ICH-M4Q.pdf via internal heading
+  - section_id: ICH-M4Q-3.2.P
+    section_anchor: Module 3.2.P Drug Product
+    note: covered by ICH-M4Q.pdf via internal heading
+  - section_id: ICH-M4Q-3.2.R
+    section_anchor: Module 3.2.R Regional Information
+    note: covered by ICH-M4Q.pdf via internal heading
+diagnostics:
+  pymupdf_available: false
+  pymupdf_skip_reason: PyMuPDF not installed; do NOT pip3 install fitz per block_destructive_commands.py policy. Page count obtained via stdlib regex on /Type /Page markers.
+  disk_pre_flight: PASS (155 GB free at project root, threshold 500 MB)
+  total_disk_usage_mb: 6.59
+  network_mount_check: PASS (project root on /System/Volumes/Data, local APFS)
+  anchor_2_egress_check: PASS — 0 bytes of corpus body sent to external endpoints; only metadata + URL passed through WebFetch/WebSearch; PDFs downloaded via curl direct to local disk
+  retry_budget_used: 0 retries needed; all primary URLs returned HTTP 200 first attempt (eCFR API initial 404 was due to date parameter, not retry exhaustion)
+note_step3_user_decision: 'Step 3 round 3 user assertion: M4Q substantive interpretation. Original Step 2 user-asserted matrix = 13. Post Step 3 = 10 (RA-CMC reduced from 4 to 1 since ICH-M4Q.pdf is the
+  single physical PDF covering all 4 sections).'

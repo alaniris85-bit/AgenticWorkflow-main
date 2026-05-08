@@ -1,0 +1,8 @@
+# synthesis/ — 종합 단계 산출물 자리
+# round-NN 결과를 통합하여 PRD 입력 자료를 생성하는 단계의 출력이 여기에 저장됨.
+# 현재 비어있음 (사용자 승인 후 생성).
+#
+# 네이밍 규칙 (_meta/naming-convention.md §5):
+#   synthesis/r01-only-{topic}.md          # 단일 라운드 종합
+#   synthesis/r01-r02-merge-{topic}.md     # 다중 라운드 통합
+#   synthesis/r01-r05-final-prd-input.md   # PRD 입력 직전 통합

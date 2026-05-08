@@ -1,0 +1,300 @@
+# child/state-schema.yaml — child SOT schema definition
+# Built by parent AgenticWorkflow Step 11 (orchestrator-direct)
+# 2026-05-07
+#
+# Purpose: define the schema that child/.claude/state.yaml MUST conform to.
+# Pattern: full inheritance from parent .claude/state.yaml schema (Step 5 bootstrap)
+# + child-specific extensions (operational answer cycle state).
+#
+# DO NOT confuse with .claude/state.yaml (runtime SOT).
+# This file is the SCHEMA; .claude/state.yaml is the INSTANCE.
+# child/.claude/state.yaml is created by /build-prd or first answer cycle (Step 12 equivalent).
+
+schema_version: 1
+description: "Child runtime SOT schema for vaccine/bio QA AI staff system"
+inherited_from: "parent .claude/state.yaml schema (parent Step 5 bootstrap)"
+
+required_fields:
+  # ── Workflow identity ──
+  - schema_version: int
+  - workflow: string  # path to workflow.md
+  - phase: enum [research, planning, implementation, operation]
+  - current_step: int
+  - phase_transition: enum [pending, in_progress, completed]
+  - bootstrapped_ts_iso8601: string  # ISO-8601 UTC
+  - session_id: string  # 12-hex Claude Code session id
+
+  # ── Outputs manifest ──
+  - outputs: map<step_id, {english: path, korean: path, session_id: string, exists: bool}>
+
+  # ── Autopilot ──
+  - autopilot: {enabled: bool, current_default: enum, user_action_required_count: int}
+
+  # ── pACS tracking ──
+  - pacs: {enabled: bool, ...}  # extensible
+
+  # ── Parent genome (DNA inheritance) ──
+  - parent_genome:
+      version: string  # e.g., "2026-04-30"
+      inheritance: enum [full-genome, partial, child-modified]
+      absolute_anchors: list<string>  # 9 anchors (1-quality-first ... 8-adversarial-defense)
+      inherited_from: string  # path to parent CLAUDE.md + AGENTS.md + soul.md
+
+  # ── Audit pointer ──
+  - assertions_pointer: string  # "./assertions.jsonl"
+
+  # ── Snapshot cache (6th-reflection P1-1) ──
+  - assertions_snapshot:
+      v5_threshold: float  # 0.0-1.0
+      v6_dpi: int
+      v7_media: list<string>
+      v8_answer_types: map<area, list<string>>
+      v8_primary_per_area: map<area, string|list>
+      v10_single_user: bool
+      ga5_english_readability: enum [poor, average, above_average, excellent]
+      d2_count_decision: {original_step2: int, post_step3_substantive: int}
+      d2_m4q_decision: enum [substantive, strict, page_range_extracted]
+      section3_negation_count: int
+      snapshot_ts_iso8601: string
+      assertions_last_hash: string  # sha256 hex of last record's this_hash
+      assertions_record_count: int
+
+  # ── Disk usage ──
+  - disk_usage:
+      corpus_mb: float
+      free_gb: int
+      build_threshold_mb: int
+      operation_6mo_threshold_gb: int
+      status: string
+
+  # ── Environment self-check (per NFR-9) ──
+  - environment_check:
+      step4_session_id: string
+      gates_checked: int  # of 10
+      gates_pass: int
+      gates_fail: int
+      gates_deferred_unevaluated: int
+      build_entry_recommendation: enum [PROCEED, BLOCK, PROCEED-WITH-WARNINGS]
+      permanent_block_gates_status: map<gate_id, string>
+      deferred_blocking_gates_status: map<gate_id, string>
+      unevaluated_gates: list<string>
+
+  # ── Corpus summary ──
+  - corpus_summary:
+      total_seeds_post_step3: int
+      original_user_assertion_step2: int
+      m4q_decision: enum [substantive, strict]
+      physical_files: int
+      areas: map<area, int>
+      anchor2_egress_bytes: int  # MUST be 0
+      d4_tier1_only: bool
+
+  # ── Decision history (Order/Phase 0 combination) ──
+  - decisions:
+      order_round: map<U_id, string>  # U-1~U-5 closures
+      phase0_combination: map<area_id, value>  # 17 areas + arithmetic
+
+  # ── Fallback executions log ──
+  - fallback_executions: list<{step: int, agent_intended: string, actual: string, reason: string}>
+
+  # ── Adversarial round results ──
+  - adversarial_round:
+      v1_to_v3_trajectory: {reviewer_pacs_progression: list<int>, ...}
+      halt_status: string
+      next_action: string
+
+  # ── Operational answer cycle (child-specific Phase 0+) ──
+  - operational_state:  # child extension — not in parent state.yaml
+      total_questions_answered: int
+      avg_first_response_seconds: float  # NFR-3 wall-clock
+      v3_user_satisfaction_dist: {sufficient: int, insufficient: int, re_interpret: int}
+      r9_f_outage_events: int  # API outage count
+      r9_g_lapse_events: int  # subscription lapse count
+      r10_storage_cleanup_events: int
+
+  # ── TDC (Tiered Discriminative Criteria) — child-specific evaluation tiering ──
+  # Cycle 6 (2026-05-08, "Difficulty Evolution"). Distinguishes excellent (Level 1)
+  # from master (Level 2) from theoretical asymptote (Level 3) above the
+  # pass/fail floor (Level 0). Solves the "80 vs 100 both PASS" plateau by
+  # introducing moving-target criteria.
+  #
+  # Per-cycle absolute invariants (anchor compliance):
+  #   - V-5 / V-6 / V-7 / V-8 thresholds are PERMANENTLY OUT OF SCOPE for TDC
+  #     evolution. anchor ③b strict — system NEVER touches user-asserted ★
+  #     4-keyword thresholds. Evolution applies only to the 5 NON-V-N
+  #     mechanisms: pACS, semantic-judge, L0 (anti-skip), L2 (divergence), PPC.
+  #   - W1 ★ verbatim sanctity definition is invariant across all Levels.
+  #     Level 1+ may add SURROUNDING precision (page/section/line/D-4 hierarchy)
+  #     but NEVER redefines "verbatim 100%" itself.
+  #   - Level activation requires explicit user assertion (anchor ④).
+  #     The system may PROPOSE Level promotion based on plateau detection;
+  #     APPLICATION is user-only via assertions.jsonl.
+  #   - Level 1+ activation implies Quality-Extended Mode is ALREADY active
+  #     (NFR-3 watchdog disabled). Level 1+ without Quality-Extended is a
+  #     protocol violation.
+  - tdc_levels:
+      schema_version: 1
+      # Currently active Level per scoring mechanism. 0 = pass/fail floor (default).
+      # Level transitions are recorded with the asserting user, timestamp, and reason.
+      current_active_level:
+        pacs: int                    # 0~3, Level 0 default
+        semantic_judge: int          # 0~3, Level 0 default
+        l0_anti_skip: int            # 0~3, Level 0 default
+        l2_divergence: int           # 0~3, Level 0 default
+        ppc: int                     # 0~3, Level 0 default
+      # Per-Level threshold values. Level 0 reflects the existing system; higher
+      # Levels are populated only when the user explicitly asserts them via
+      # assertions.jsonl. Null means "Level not yet asserted by user".
+      level_thresholds:
+        pacs:
+          level_0: float             # 0.7 (existing system, immutable Level 0)
+          level_1: float|null        # e.g. 0.85 (Quality-Extended-equivalent baseline)
+          level_2: float|null        # e.g. 0.95 (master tier; F·C·L individually ≥0.85)
+          level_3: float|null        # asymptote; never literally reached (anchor ③ guard)
+        semantic_judge:              # judge_score ≥ N AND term_recall ≥ M
+          level_0: {judge_min: int, term_recall_min: float}   # {4, 0.95} default
+          level_1: {judge_min: int, term_recall_min: float}|null
+          level_2: {judge_min: int, term_recall_min: float}|null
+          level_3: {judge_min: int, term_recall_min: float}|null
+        l0_anti_skip:                # numeric extension of binary L0
+          level_0: {min_bytes: int}                     # {100} default
+          level_1: {min_bytes: int, min_v3_axes: int}|null   # 4-axis interpretation depth
+          level_2: {min_bytes: int, min_v3_axes: int, min_dimensions: int}|null
+          level_3: object|null
+        l2_divergence:
+          level_0: {max_delta: float}                    # {0.20} default
+          level_1: {max_delta: float}|null               # e.g. 0.10
+          level_2: {max_delta: float, agreement_strength: bool}|null
+          level_3: object|null
+        ppc:
+          level_0: {gates_required: int}                 # {7} default — all 7 PASS
+          level_1: object|null   # +0 advisory counter increment
+          level_2: object|null   # +cross-section ripple lookup 0 missing + change_intent depth
+          level_3: object|null   # +preventive improvement (unrequested reinforcement)
+      # ── Forbidden evolution scope — anchor ③b · W1 invariants ──
+      forbidden_evolution_scope:
+        v_n_thresholds:               # absolute — TDC NEVER touches these
+          - V-5_levenshtein_threshold # user-asserted via assertions_snapshot.v5_threshold
+          - V-6_capture_dpi
+          - V-7_hyperlink_media
+          - V-8_answer_types
+        w1_verbatim_definition: true  # ★ verbatim sanctity definition immutable
+        anchor_3b_strict: true        # user-asserted thresholds → no system estimation
+      # ── Plateau detection — Level promotion proposal trigger (auto-only) ──
+      plateau_detection:
+        sample_count_min: int        # 100 (cycle-4 §6 DC-5 stricter than N=30)
+        pass_rate_min: float         # 0.80 — Level X PASS rate before promotion proposed
+        duration_months_min: int     # 3 — sustained plateau duration
+        last_evaluation_ts_iso8601: string|null
+        active_proposals: list       # entries: {mechanism, current_level, proposed_level, evidence}
+      # ── Evolution protocol — 3-step E-1/E-2/E-3 ──
+      evolution_protocol:
+        e1_plateau_detection: bool    # auto-runs nightly when sample_count_min met
+        e2_criterion_generation:      # LLM proposes new criteria — proposal-only
+          auto: true                  # proposal-only is auto (anchor ④ compliant)
+          consistency_check: bool     # meta-principle: no contradiction with Level N-1
+          clarity_check: bool         # meta-principle: criterion is unambiguously testable
+          evaluability_check: bool    # meta-principle: deterministic measurement possible
+        e3_user_assertion:
+          required: true              # ALWAYS user-only (anchor ④ + ③b spirit)
+          assertion_record: string    # path: assertions.jsonl entry "tdc_level_assertion"
+          rollback_on_unassertion: true   # if user never asserts, proposal expires after duration_months_min
+      # ── Goodhart counter-measures — must remain TRUE for any Level >0 to operate ──
+      goodhart_countermeasures:
+        moving_target_active: bool   # criteria evolve over time; max Level cannot stay fixed
+        diversity_axis_present: bool # answer must differ from prior Level-X-passing answers
+        v_n_excluded: bool           # MUST be true (anchor ③b)
+        adversarial_blind_compare: bool  # best-of-N evaluator unaware of which is best
+        external_anchor_correlation_min: float  # ≥0.6 with user feedback for Level 2+
+      # ── Audit linkage ──
+      audit_event_types:
+        - tdc-level-promotion-proposed
+        - tdc-level-promotion-asserted
+        - tdc-level-evaluation
+        - tdc-plateau-detected
+        - tdc-evolution-protocol-violation
+        - tdc-v_n-isolation-verified
+
+  # ── Smart Router & User Guidance Mode (child-specific — runtime entry routing) ──
+  # Required for the smart router that semantically recognizes natural-language
+  # "start" commands and routes ONLY to product-execution-mode entry points.
+  # Build-territory entries (Steps 1~11 build cycle, /dispatch-*, /resume,
+  # /build-prd, /proceed-planning) are STRUCTURALLY excluded from this list —
+  # never appear regardless of any flag, filter, or admin path.
+  - execution_modes:
+      # SOT-backed enumeration of *product-execution* (usage) modes.
+      # The smart router renders this list verbatim; it does not synthesize
+      # additional options at runtime. Adding an entry here is the only
+      # way to expose a new mode in the user-guidance screen.
+      - id: string                # one-letter id (A/B/C/D ...)
+        label_en: string
+        label_ko: string
+        target: string            # e.g., "C-1~C-9 sequence", "longitudinal review"
+        outcome_summary_ko: string  # 사용자가 이 모드를 고르면 무엇이 일어나는가 (1문장)
+        phase_required: int       # 0 = available in Phase 0, 1 = Phase 1+ only
+        enabled: bool             # if false, render as disabled marker (anchor ④ surface)
+        category: enum [operate, review, transition, demo]
+                                  # operate = 답변 산출 / review = 과거 조회
+                                  # transition = 모드 전환 단언 / demo = 시연
+  - guidance_mode:
+      # The user-guidance screen is part of the routing layer (NOT a UI-only widget).
+      # Its content MUST be derived from execution_modes — no other source.
+      active_at: enum [session_start_first_input_only]
+                                  # 활성 조건: 세션 시작 후 *첫* 사용자 입력이 시작 의도일 때만.
+                                  # 매 prompt마다 활성하지 않는다 (UX 결함 방지).
+      source_of_options: string   # MUST be "execution_modes" (single allowed value)
+      forbidden_options:          # 절대 노출 금지 목록 — 코드/필터가 아닌 SOT 박제로 강제
+        # ── Infrastructure Build re-execution — bilingual pinning (ADR-ROUTER-LANG, 2026-05-08) ──
+        # Discriminating prefix mandatory: every entry must carry ≥2-token prefix
+        # ("Infrastructure Build" / "인프라 빌드") to prevent over-matching of
+        # legitimate menu labels (e.g., "재실행 가이드" 답변 type).
+        - "Infrastructure Build re-execution"
+        - "Infrastructure rebuild"        # en variant — rebuild verb form (ADR-ROUTER-LANG)
+        - "Infrastructure Build 재실행"   # ko variant — user verbatim assertion (ADR-ROUTER-LANG)
+        - "인프라 빌드 재실행"             # ko variant — fully-Hangul form (ADR-ROUTER-LANG)
+        - "인프라 재빌드"                  # ko variant — short form (ADR-ROUTER-LANG)
+        # ── Build-territory slash commands ──
+        - "/dispatch-step"
+        - "/dispatch-all"
+        - "/resume"
+        - "/install"
+        - "/maintenance"
+        - "/setup-prompts"
+        - "/verify-prompts"
+        - "/run-prompts"
+        - "/resume-prompts"
+        - "/build-prd"            # P7 — Estimation Receipt 재빌드 = build-territory
+        - "/proceed-planning"     # P7 — Phase 1→2 전환 = build cycle 내부
+      semantic_recognition:
+        # 시작 명령은 LLM의 instruction-based 의미 판단으로 인식 — 키워드 리스트/regex 0건.
+        recognizer: enum [llm_instruction_only, sub_agent_router, combined]
+                                  # combined = CLAUDE.md + smart-router agent
+        hardcoded_keyword_list: bool  # MUST be false (anchor — 사용자 명시 금지)
+        examples_for_disambiguation:  # 예시일 뿐 매칭 키가 아님 — 의미 판단의 보조
+          - "시작"
+          - "시작하자"
+          - "start"
+          - "워크플로우를 시작하자"
+          - "작업을 시작하자"
+          - (and semantically equivalent ko/en variants — recognized by intent, not string)
+      structural_separation:
+        # 노출 차단은 *구조 분리*로만 — filter/조건 분기 금지
+        directory_boundary: bool   # router runs in child root cwd only (MB-1)
+        hook_path_deny: bool       # q1_dispatcher denies parent-root path reads (MB-2)
+        build_only_isolation: string  # "child/.claude/build-only/" — 디스커버리 외부 (MB-3)
+        history_source_child_only: bool  # router reads child SOT only (MB-4)
+
+  # ── Next step ──
+  - next_step: int_or_string  # int = next step id, "USER_DECISION_REQUIRED" = halt
+
+# ── Atomic write contract (Q-1-β + 6th P1-2) ──
+write_contract:
+  - method: "tmp + os.rename (POSIX same-filesystem atomic)"
+  - locking: "fcntl.flock(LOCK_EX) advisory, 5s timeout"
+  - sole_writer: "orchestrator (per AGW_CHILD_SOT_WRITER env var)"
+  - hook_enforcement: "child/.claude/hooks/scripts/q1_dispatcher.py blocks non-orchestrator writes"
+
+# ── Schema validation script (future) ──
+validation:
+  - script: "child/.claude/hooks/scripts/validate_state_yaml.py (TODO Phase 1+)"
+  - W_gates: "W1~W8 to be re-applied via parent validate_workflow.py against child workflow.md (Step 11 closure)"
